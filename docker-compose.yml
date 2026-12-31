@@ -22,7 +22,7 @@ services:
       context: .
       args:
         ARTEX_VERSION: ${ARTEX_VERSION:-dev}
-    image: artex:local
+    image: labyrinthum:local
     depends_on:
       postgres:
         condition: service_healthy
@@ -49,8 +49,8 @@ services:
       ARTEX_INTENT_BUDGET_TOKENS: ${ARTEX_INTENT_BUDGET_TOKENS:-}
       ARTEX_INTENT_BUDGET_TURNS: ${ARTEX_INTENT_BUDGET_TURNS:-}
     ports:
-      - "${ARTEX_BIND_ADDR:-127.0.0.1}:8787:8787"
-      - "127.0.0.1:8788:8788"
+      - "${ARTEX_BIND_ADDR:-127.0.0.1}:8797:8787"
+      - "127.0.0.1:8798:8788"
     volumes:
       # Bind the data directory (SQLite, task files, etc.) to data/ in the project root,
       # so it is easy to inspect/back up on the host and survives container rebuilds.
